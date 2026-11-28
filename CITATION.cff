@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+authors:
+  - family-names: "Renjan"
+    given-names: "Rejitha"
+title: "NeuroCritix: Exploratory analysis of EEG complexity and criticality markers in Alzheimer's disease"
+abstract: "Exploratory student project analysing resting-state EEG (OpenNeuro ds004504, n = 65) for complexity and criticality markers in Alzheimer's disease vs healthy controls. Preliminary results from a single small dataset; not a clinical or diagnostic tool."
+version: 1.0.1
+doi: 10.5281/zenodo.24371599
+date-released: 2026-11-28
+url: "https://github.com/renjanajitha-art/NeuroCritix"
+repository-code: "https://github.com/renjanajitha-art/NeuroCritix"
+keywords:
+  - EEG
+  - Alzheimer's disease
+  - criticality
+  - complexity
+  - computational neuroscience
