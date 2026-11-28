@@ -14,6 +14,7 @@ To test whether simple measures of signal organisation ("criticality" and comple
 - Public dataset: OpenNeuro **ds004504** (resting-state, eyes-closed EEG; AD, frontotemporal dementia and healthy participants).
 - This project uses **36 AD and 29 HC** participants (FTD excluded). Group mean ages: 66.4 (AD) and 67.9 (HC).
 - Data is not included in this repository. Please cite the original dataset authors (see the OpenNeuro page for the exact reference).
+- Data: Miltiadous, A., Tzimourta, K. D., Afrantou, T., Ioannidis, P., Grigoriadis, N., Tsalikakis, D. G., Angelidis, P., Tsipouras, M. G., Glavas, E., Giannakeas, N., & Tzallas, A. T. (2023). A Dataset of Scalp EEG Recordings of Alzheimer's Disease, Frontotemporal Dementia and Healthy Subjects from Routine EEG. Data, 8(6), 95. OpenNeuro dataset ds004504 (CC0 license).**
 
 ## Methods (summary)
 
