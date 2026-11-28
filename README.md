@@ -1,84 +1,62 @@
 # NeuroCritix
-**Early Detection of Neurodegenerative Stress via Brain Criticality & EEG Complexity**
 
-**Author:** Rejitha Renjan *(Independent Researcher | MSc Zoology)*  
-**Live Interactive Prototype:** [Launch NeuroCritix App]([https://towering-neuro-scan-pulse.base44.app])  
-**Status:** Research & Educational Prototype (November 2026)
+Exploratory analysis of EEG complexity and criticality markers in Alzheimer's disease (AD) versus healthy controls (HC).
 
----
+> **Status: student research prototype. Not a diagnostic or clinical tool.**
+> Results are preliminary, come from one small public dataset, and have not been externally validated.
 
-## Overview
-**NeuroCritix** is a computational neuroscience prototype designed to detect upstream functional stress in neural networks years before structural damage (such as amyloid plaques, tau tangles, or cortical atrophy) becomes visible on conventional MRI scans. 
+## Aim
 
-By modeling the brain as a complex dynamical system operating near a critical phase transition, NeuroCritix tracks how mitochondrial bioenergetics and cellular negentropy erode under systemic stress.
+To test whether simple measures of signal organisation ("criticality" and complexity) computed from resting-state EEG differ between people with Alzheimer's disease and healthy controls. The project is motivated by the idea that the brain operates near a critical point and that neurodegeneration may disturb this (negentropy / criticality framework).
 
----
+## Data
 
-## Core Scientific Framework
+- Public dataset: OpenNeuro **ds004504** (resting-state, eyes-closed EEG; AD, frontotemporal dementia and healthy participants).
+- This project uses **36 AD and 29 HC** participants (FTD excluded). Group mean ages: 66.4 (AD) and 67.9 (HC).
+- Data is not included in this repository. Please cite the original dataset authors (see the OpenNeuro page for the exact reference).
 
-### 1. Brain Criticality & Negentropy
-* **Brain Criticality:** Healthy neural networks operate near a critical boundary between rigid order and random chaos, maximizing information processing and dynamic range.
-* **Negentropy & Bioenergetics:** Living neural circuits import free energy (ATP) to sustain organized electrical signaling. Mitochondrial failure triggers an *entropy cascade* across molecular, cellular, and network levels.
+## Methods (summary)
 
-### 2. Quantitative EEG Complexity Metrics
-NeuroCritix evaluates four key dynamical signatures from EEG signals:
-* **Shannon Entropy (bits):** Measures signal unpredictability and information richness (~8.4 in healthy vs. ~2.8 in neurodegenerative profiles).
-* **Lempel-Ziv (LZ) Complexity (0–1):** Quantifies algorithmic pattern diversity (~0.79 healthy vs. ~0.22 neurodegenerative).
-* **Detrended Fluctuation Analysis (DFA) Exponent:** Captures long-range temporal correlations (healthy range ~0.50–0.75; abnormal shift to ~1.18).
-* **Power-Law / 1/f Scaling Exponent ($\beta$):** Tracks large-scale network synchronization (~1.58 critical vs. ~0.74 decoupled).
+- Channels: posterior/temporal (P3, P4, Pz, O1, O2, T5, T6).
+- Four markers per participant, averaged across channels:
+  - DFA exponent of the 8-30 Hz amplitude envelope
+  - Normalised spectral entropy (8-30 Hz)
+  - Lempel-Ziv complexity (8-30 Hz, median-binarised)
+  - Aperiodic 1/f slope (15-40 Hz)
+- Group comparison: Mann-Whitney U test. Discrimination: ROC-AUC, plus logistic regression, RBF-SVM and random forest with 5-fold stratified cross-validation.
 
----
+## Results (n = 65)
 
-## Stochastic Criticality Simulation Model
-The **Brain Explorer** and **Compare** modules implement a bistable cubic stochastic differential equation integrated via the Euler-Maruyama method:
+| Marker | AD mean | HC mean | p (Mann-Whitney) | AUC |
+|---|---|---|---|---|
+| Aperiodic 1/f slope | 1.916 | 2.462 | 0.0004 | 0.759 |
+| DFA (envelope) | 1.020 | 1.075 | 0.0016 | 0.729 |
+| Spectral entropy | 0.463 | 0.427 | 0.0036 | 0.712 |
+| Lempel-Ziv complexity | 0.296 | 0.280 | 0.024 | 0.664 |
 
-$$\frac{dx}{dt} = -x^3 + x + r + \sigma \xi(t)$$
+- Cross-validated AUCs for combined markers: logistic regression 0.764, RBF-SVM 0.767, random forest 0.802.
+- With a Bonferroni correction for four tests (alpha = 0.0125), the Lempel-Ziv difference is not significant.
+- Note that in this dataset DFA and the 1/f slope are **lower** in AD, and Lempel-Ziv and spectral entropy are slightly **higher** in AD.
 
-* **$x$**: Brain negentropy-generating capacity (healthy baseline $x = 1.2$).
-* **$r$**: Systemic load parameter (range $-0.5$ to $0.5$).
-* **Critical Tipping Point ($R_{CRITICAL}$):** $\frac{2}{3\sqrt{3}} \approx 0.385$.
-* **Hysteresis:** Perturbations below $R_{CRITICAL}$ (e.g., $r = 0.25$) remain reversible, whereas exceeding $R_{CRITICAL}$ (e.g., $r = 0.45$) eliminates the healthy attractor state, causing permanent collapse even after load decreases.
-* ---
+## Limitations
 
-## Empirical Validation Results (OpenNeuro Cohort `ds004504`, *n* = 65)
-To validate the theoretical framework on real human electrophysiology, the four NeuroCritix dynamical biomarkers were evaluated on preprocessed resting-state EEG recordings from **65 age-matched subjects** (**36 Alzheimer's Disease [AD]** vs. **29 Healthy Controls [HC]**) sourced from OpenNeuro (`ds004504`, posterior/temporal channels `P3, P4, Pz, O1, O2, T5, T6`).
+- Small sample (n = 65), single dataset, single recording site, no external validation.
+- Comparison is between already-diagnosed AD and healthy controls. The project makes **no claim about early detection** (no MCI or longitudinal data).
+- Analysis settings (frequency bands, time windows, channels) were adjusted across notebooks, which can inflate results.
+- Correlation of DFA with MMSE is driven by the group split (all controls score 30); within the AD group alone it is near zero (Spearman rho = -0.07, p = 0.69).
+- Model selection and cross-validation were done on the same 65 participants, so reported AUCs are likely optimistic.
 
-### 1. Group-Level Statistical Discrimination (Mann-Whitney *U* Test)
-All four nonlinear criticality and complexity metrics achieved statistically significant separation (*p* < 0.05) between Healthy Controls and Alzheimer's patients:
+## AI assistance
 
-| Biomarker Metric | Healthy Control (*n* = 29) | Alzheimer's AD (*n* = 36) | *p*-value | Single-Marker ROC-AUC |
-| :--- | :---: | :---: | :---: | :---: |
-| **Aperiodic 1/*f* Slope ($\beta$, 15–40 Hz)** | **2.4624** | **1.9163** | **0.00038** | **0.759** |
-| **DFA Envelope (Alpha-Beta 8–30 Hz)** | **1.0747** | **1.0205** | **0.00165** | **0.729** |
-| **Shannon Spectral Entropy (8–30 Hz)** | **0.4268** | **0.4625** | **0.00362** | **0.712** |
-| **Lempel-Ziv Complexity (8–30 Hz)** | **0.2805** | **0.2961** | **0.02403** | **0.664** |
+The analysis code was written with the help of an AI assistant (Claude) and then reviewed by me. I am continuing to learn the methods behind it.
 
-* **Clinical Cognitive Correlation:** Higher DFA long-range temporal correlation (`DFA_Envelope`) correlated significantly with clinical Mini-Mental State Examination (`MMSE`) scores across the cohort (*Spearman r* = **0.344**, *p* = **0.00504**).
+## Repository contents
 
-### 2. Multi-Biomarker AI Classification (5-Fold Stratified Cross-Validation)
-Combining all four empirically validated biomarkers into a **Random Forest** ensemble classifier yielded **`ROC-AUC = 0.802`**, outperforming every individual marker alone (`0.759` peak single-marker AUC) and confirming multi-dimensional criticality breakdown in neurodegeneration.
+- `Neurocritix.ipynb`: main analysis (feature extraction, statistics, classifiers)
+- `Untitled.ipynb`: exploratory extension with additional features (to be renamed/cleaned)
+- `NeuroCritix_Full65_Validated.xlsx`: extracted features per participant
+- `NeuroCritix-App-Overview.docx`: concept description for a *simulated* demo app (illustrative values only, not real results)
 
-![NeuroCritix Multi-Biomarker AI ROC Curve](NeuroCritix_AI_Classifier_ROC.png)
+## Author
 
-![NeuroCritix Full 65-Subject DFA Distribution](NeuroCritix_Full65_Figure.png)
-
-*Full subject-level empirical metrics are archived in [`NeuroCritix_Full65_Validated.xlsx`](NeuroCritix_Full65_Validated.xlsx).*
-
-
----
-
-## Application Architecture
-* **Home:** Scroll-driven neurobiology story from single neurons to the entropy cascade.
-* **Brain Explorer:** Real-time bistable simulation with systemic load slider and acute perturbation ("Nudge") controls.
-* **Upload & Dashboard:** EEG pipeline supporting 17 simulated profiles across 6 clinical/reference cohorts, complete with spectral charts, channel tables, and structural MRI reference ranges.
-* **Compare:** Side-by-side hysteresis demonstration contrasting reversible psychiatric-like load vs. irreversible neurodegenerative collapse.
-* **Learn:** Plain-language educational library with scientific references.
-
-**Tech Stack:** React, Tailwind CSS, Recharts, Three.js, Base44.
-[![DOI](https://zenodo.org)](https://doi.org)
-
-
----
-
-## Disclaimer
-*NeuroCritix is an independent research and educational prototype created for academic demonstration. All analyses and datasets are generated from synthetic simulations. It is not a medical device and must not be used for clinical diagnosis or patient care.*
+Rejitha, MSc Zoology, PSGR Krishnammal College for Women, Coimbatore.
