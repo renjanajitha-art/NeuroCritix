@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+authors:
+  - family-names: "Renjan"
+    given-names: "Rejitha"
+title: "NeuroCritix: Exploratory analysis of EEG complexity and criticality markers in Alzheimer's disease"
+abstract: "Exploratory student project analysing resting-state EEG (OpenNeuro ds004504, n = 65) for complexity and criticality markers in Alzheimer's disease vs healthy controls. Preliminary results from a single small dataset; not a clinical or diagnostic tool."
+version: 1.0.1
+doi: 10.5281/zenodo.24371599
+url: "https://github.com/renjanajitha-art/NeuroCritix"
+repository-code: "https://github.com/renjanajitha-art/NeuroCritix"
+keywords:
+  - EEG
+  - Alzheimer's disease
+  - criticality
+  - complexity
+  - computational neuroscience
+references:
+  - type: data
+    title: "A dataset of EEG recordings from: Alzheimer's disease, Frontotemporal dementia and Healthy subjects"
+    doi: "10.18112/openneuro.ds004504.v1.0.9"
+    authors:
+      - family-names: "Miltiadous"
+        given-names: "A."
+      - family-names: "Tzimourta"
+        given-names: "K. D."
+      - family-names: "Afrantou"
+        given-names: "T."
+      - family-names: "Ioannidis"
+        given-names: "P."
+      - family-names: "Grigoriadis"
+        given-names: "N."
+      - family-names: "Tsalikakis"
+        given-names: "D. G."
+      - family-names: "Angelidis"
+        given-names: "P."
+      - family-names: "Tsipouras"
+        given-names: "M. G."
+      - family-names: "Glavas"
+        given-names: "E."
+      - family-names: "Giannakeas"
+        given-names: "N."
+      - family-names: "Tzallas"
+        given-names: "A. T."
