@@ -1,0 +1,167 @@
+{
+  "dataset": {
+    "name": "A dataset of EEG recordings from: Alzheimer's disease, Frontotemporal dementia and Healthy subjects",
+    "doi": "doi:10.18112/openneuro.ds004504.v1.0.9",
+    "subjects": "sub-001..sub-065"
+  },
+  "settings": {
+    "posterior_channels": [
+      "P3",
+      "P4",
+      "Pz",
+      "O1",
+      "O2",
+      "T5",
+      "T6"
+    ],
+    "band_hz": [
+      8.0,
+      30.0
+    ],
+    "slope_range_hz": [
+      15.0,
+      40.0
+    ],
+    "window_s": [
+      20.0,
+      120.0
+    ],
+    "cv": "stratified 5-fold x 20 repeats",
+    "threshold": 0.5,
+    "bootstrap": 2000,
+    "permutations": 1000,
+    "seed": 42
+  },
+  "software": {
+    "python": "3.13.18",
+    "mne": "1.13.2",
+    "antropy": "0.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
+    "numpy": "2.4.6"
+  },
+  "cohort": {
+    "n_AD": 36,
+    "n_HC": 29,
+    "age_AD_mean": 66.38888888888889,
+    "age_AD_sd": 7.889514842146155,
+    "age_HC_mean": 67.89655172413794,
+    "age_HC_sd": 5.400693259640754,
+    "age_diff_p": 0.3829952682929384,
+    "MMSE_AD_mean": 17.75,
+    "MMSE_HC_mean": 30.0,
+    "sex_AD": {
+      "F": 24,
+      "M": 12
+    },
+    "sex_HC": {
+      "M": 18,
+      "F": 11
+    }
+  },
+  "marker_statistics": [
+    {
+      "Marker": "Aperiodic_Beta",
+      "AD_mean": 1.9162731958390826,
+      "AD_sd": 0.5767680958326412,
+      "HC_mean": 2.462355916733979,
+      "HC_sd": 0.5887496755588573,
+      "Direction_in_AD": "lower",
+      "p_raw": 0.0003757774003677764,
+      "AUC": 0.7586206896551724,
+      "AUC_CI_low": 0.6206178160919541,
+      "AUC_CI_high": 0.8764367816091954,
+      "p_holm": 0.0015031096014711056,
+      "Significant_after_Holm": true
+    },
+    {
+      "Marker": "DFA_Envelope",
+      "AD_mean": 1.0204542685159759,
+      "AD_sd": 0.05477137298276707,
+      "HC_mean": 1.074697436644033,
+      "HC_sd": 0.06542015026126212,
+      "Direction_in_AD": "lower",
+      "p_raw": 0.0016470964311498797,
+      "AUC": 0.7289272030651341,
+      "AUC_CI_low": 0.5957854406130267,
+      "AUC_CI_high": 0.8525143678160918,
+      "p_holm": 0.004941289293449639,
+      "Significant_after_Holm": true
+    },
+    {
+      "Marker": "Shannon_Entropy",
+      "AD_mean": 0.4625371200923873,
+      "AD_sd": 0.04094209511215624,
+      "HC_mean": 0.4268418658349972,
+      "HC_sd": 0.04802478964024766,
+      "Direction_in_AD": "higher",
+      "p_raw": 0.0036155266786244873,
+      "AUC": 0.7116858237547893,
+      "AUC_CI_low": 0.578544061302682,
+      "AUC_CI_high": 0.832375478927203,
+      "p_holm": 0.007231053357248975,
+      "Significant_after_Holm": true
+    },
+    {
+      "Marker": "LZ_Complexity",
+      "AD_mean": 0.296122312962197,
+      "AD_sd": 0.0241739057172502,
+      "HC_mean": 0.28047986404801095,
+      "HC_sd": 0.028071365046423984,
+      "Direction_in_AD": "higher",
+      "p_raw": 0.024445567556098932,
+      "AUC": 0.6637931034482759,
+      "AUC_CI_low": 0.5191570881226054,
+      "AUC_CI_high": 0.7940613026819923,
+      "p_holm": 0.024445567556098932,
+      "Significant_after_Holm": true
+    }
+  ],
+  "mmse_within_AD": [
+    {
+      "Marker": "Aperiodic_Beta",
+      "spearman_r_within_AD": 0.027969408287854207,
+      "p": 0.8713645853264607
+    },
+    {
+      "Marker": "DFA_Envelope",
+      "spearman_r_within_AD": -0.06788818819164612,
+      "p": 0.6940180192493327
+    },
+    {
+      "Marker": "Shannon_Entropy",
+      "spearman_r_within_AD": -0.04136320943978439,
+      "p": 0.8107000904254447
+    },
+    {
+      "Marker": "LZ_Complexity",
+      "spearman_r_within_AD": -0.061322599391680346,
+      "p": 0.7223759657905986
+    }
+  ],
+  "classifiers": {
+    "Logistic Regression (primary)": {
+      "AUC_mean": 0.7314176245210728,
+      "AUC_sd_across_repeats": 0.021811756113297408,
+      "AUC_CI_low": 0.5967193486590038,
+      "AUC_CI_high": 0.8477011494252873,
+      "Accuracy": 0.6892307692307691,
+      "Sensitivity": 0.7861111111111113,
+      "Specificity": 0.5689655172413793
+    },
+    "Random Forest (secondary)": {
+      "AUC_mean": 0.7732279693486589,
+      "AUC_sd_across_repeats": 0.023641498091816565,
+      "AUC_CI_low": 0.675287356321839,
+      "AUC_CI_high": 0.8917863984674328,
+      "Accuracy": 0.7138461538461537,
+      "Sensitivity": 0.7986111111111112,
+      "Specificity": 0.6086206896551725
+    }
+  },
+  "permutation_test_logistic": {
+    "observed_auc": 0.7183908045977012,
+    "p": 0.005994005994005994,
+    "n_permutations": 1000
+  }
+}
