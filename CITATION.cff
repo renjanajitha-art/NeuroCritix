@@ -5,8 +5,8 @@ authors:
     given-names: "Rejitha"
 title: "NeuroCritix: Exploratory analysis of EEG complexity and criticality markers in Alzheimer's disease"
 abstract: "Exploratory student project analysing resting-state EEG (OpenNeuro ds004504, n = 65) for complexity and criticality markers in Alzheimer's disease vs healthy controls. Preliminary results from a single small dataset; not a clinical or diagnostic tool."
-version: 1.0.1
-doi: 10.5281/zenodo.24371599
+version: 1.0.2
+doi: 10.5281/zenodo.25660678
 url: "https://github.com/renjanajitha-art/NeuroCritix"
 repository-code: "https://github.com/renjanajitha-art/NeuroCritix"
 keywords:
