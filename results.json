@@ -117,6 +117,44 @@
       "Significant_after_Holm": true
     }
   ],
+  "adjustment_age_sex": [
+    {
+      "Marker": "Aperiodic_Beta",
+      "OR_per_SD_adjusted": 0.323037045443203,
+      "p_adjusted": 0.0029580852806034316,
+      "matched_pairs_n": 23,
+      "matched_pairs_p": 0.04844093322753906,
+      "women_p": 0.1403098153920784,
+      "men_p": 0.002471277026939461
+    },
+    {
+      "Marker": "DFA_Envelope",
+      "OR_per_SD_adjusted": 0.3601631649771704,
+      "p_adjusted": 0.0020751898275038648,
+      "matched_pairs_n": 23,
+      "matched_pairs_p": 0.00047516822814941406,
+      "women_p": 0.04468155234151479,
+      "men_p": 0.02924494794492037
+    },
+    {
+      "Marker": "Shannon_Entropy",
+      "OR_per_SD_adjusted": 2.2193239809133405,
+      "p_adjusted": 0.012533023122842052,
+      "matched_pairs_n": 23,
+      "matched_pairs_p": 0.011156558990478516,
+      "women_p": 0.1713002037630964,
+      "men_p": 0.026249384001633312
+    },
+    {
+      "Marker": "LZ_Complexity",
+      "OR_per_SD_adjusted": 1.741197317332361,
+      "p_adjusted": 0.059937204504833995,
+      "matched_pairs_n": 23,
+      "matched_pairs_p": 0.21117830276489258,
+      "women_p": 0.4883708485316103,
+      "men_p": 0.04434285151426155
+    }
+  ],
   "mmse_within_AD": [
     {
       "Marker": "Aperiodic_Beta",
