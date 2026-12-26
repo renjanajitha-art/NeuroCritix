@@ -1,5 +1,3 @@
-# NeuroCritix
-
 Exploratory analysis of EEG complexity and criticality markers in Alzheimer's disease (AD) versus healthy controls (HC).
 
 > **Status: student research prototype. Not a diagnostic or clinical tool.**
@@ -41,7 +39,7 @@ The brain is thought to work close to a "critical" state, balanced between order
 
 After Holm correction, all four markers differ between groups. Effects are moderate, and the confidence intervals are wide.
 
-Not all four markers survive further checks. In a logistic model adjusted for age and sex, and in 23 pairs matched on sex and age, the 1/f slope (β) and the DFA exponent stayed lower in AD (β: odds ratio 0.32 per SD, p = 0.003; DFA: 0.36 per SD, p = 0.002). Spectral entropy stayed significant in the adjusted model (odds ratio 2.22, p = 0.013), but mainly in men. LZ complexity did not survive adjustment (odds ratio 1.74, p = 0.060; matched-pair p = 0.21) and is reported as exploratory. These checks were added after the main analysis.
+**Not all four markers survive further checks.** After adjustment for age and sex, and in 23 sex- and age-matched pairs, only the 1/f slope (β) and the DFA exponent stay lower in AD. LZ complexity does not survive adjustment and is reported as exploratory. Spectral entropy stays higher in AD, but mainly in men. See [Adjustment for age and sex](#adjustment-for-age-and-sex) below. These checks were added after the main analysis.
 
 | Classifier (cross-validated) | AUC (95% CI) | Accuracy | Sensitivity | Specificity |
 |---|---|---|---|---|
@@ -49,6 +47,23 @@ Not all four markers survive further checks. In a logistic model adjusted for ag
 | Random forest (secondary) | 0.77 (0.68-0.89) | 71% | 80% | 61% |
 
 The logistic regression performed better than chance in a permutation test (p = 0.006). Specificity is modest, so many healthy controls were classified as AD.
+
+### Adjustment for age and sex
+
+These checks were added after the main analysis, on the same 65 recordings.
+
+- **Adjusted model:** logistic regression of group (AD vs HC) on each marker (z-scored), with age and sex as covariates. The value is the odds ratio per 1 SD of the marker. An odds ratio below 1 means lower values in AD.
+- **Matched pairs:** each healthy control is paired with the Alzheimer's subject of the same sex and nearest age. This gives 23 pairs (11 female, 12 male; mean age 67.7 AD vs 68.1 HC). Test: Wilcoxon signed-rank test on the paired differences.
+- **By sex:** Mann-Whitney U test within women only (24 AD, 11 HC) and men only (12 AD, 18 HC).
+
+| Marker | Raw p | Adjusted OR per SD (p) | Matched pairs, p (n = 23) | Women only, p | Men only, p |
+|---|---|---|---|---|---|
+| Aperiodic 1/f slope (β) | 0.0004 | 0.32 (p = 0.003) | 0.048 | 0.14 | 0.0025 |
+| DFA exponent | 0.0016 | 0.36 (p = 0.002) | 0.0005 | 0.045 | 0.029 |
+| Spectral entropy | 0.0036 | 2.22 (p = 0.013) | 0.011 | 0.17 | 0.026 |
+| Lempel-Ziv complexity | 0.024 | 1.74 (p = 0.060) | 0.21 | 0.49 | 0.044 |
+
+Reading the table: the 1/f slope (β) and the DFA exponent hold in every check, but β is borderline in the matched pairs (p = 0.048). Spectral entropy and LZ complexity are driven mainly by men. The AD group has 24 women and the HC group only 11, so the sex imbalance can carry these two markers. These checks use the same data, so they are a robustness check, not independent evidence.
 
 ![Markers by group](fig1_markers.png)
 ![Cross-validated ROC](fig2_roc.png)
