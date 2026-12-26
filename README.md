@@ -39,7 +39,9 @@ The brain is thought to work close to a "critical" state, balanced between order
 | Spectral entropy (8-30 Hz, normalised) | 0.427 ± 0.048 | 0.463 ± 0.041 | higher | 0.0036 | 0.0072 | 0.71 (0.58-0.83) |
 | Lempel-Ziv complexity (8-30 Hz) | 0.280 ± 0.028 | 0.296 ± 0.024 | higher | 0.024 | 0.024 | 0.66 (0.52-0.79) |
 
-All four markers differ significantly between groups after Holm correction. Effects are moderate, and the confidence intervals are wide.
+After Holm correction, all four markers differ between groups. Effects are moderate, and the confidence intervals are wide.
+
+Not all four markers survive further checks. In a logistic model adjusted for age and sex, and in 23 pairs matched on sex and age, the 1/f slope (β) and the DFA exponent stayed lower in AD (β: odds ratio 0.32 per SD, p = 0.003; DFA: 0.36 per SD, p = 0.002). Spectral entropy stayed significant in the adjusted model (odds ratio 2.22, p = 0.013), but mainly in men. LZ complexity did not survive adjustment (odds ratio 1.74, p = 0.060; matched-pair p = 0.21) and is reported as exploratory. These checks were added after the main analysis.
 
 | Classifier (cross-validated) | AUC (95% CI) | Accuracy | Sensitivity | Specificity |
 |---|---|---|---|---|
@@ -55,7 +57,7 @@ The logistic regression performed better than chance in a permutation test (p = 
 
 - Small sample (n = 65), one dataset, one recording site, no external validation.
 - The comparison is between people already diagnosed with Alzheimer's disease and healthy controls. The project makes **no claim about early detection**: there is no MCI or longitudinal data.
-- Sex was not balanced between groups (more women in the AD group), and sex was not adjusted for.
+- Sex was not balanced between groups (more women in the AD group: 24 AD vs 11 HC). The main tests are not adjusted for age or sex. The adjustment and matched-pair checks are reported under Results; after them, only β and DFA remain clear, entropy is weaker, and LZ is exploratory.
 - Analysis settings (channels, frequency bands, time window) were chosen during earlier exploratory versions of this analysis on the same data. This notebook fixes them in advance and reports every result, but the choices were not independent of the data.
 - Cross-validation was done on the same 65 participants used to describe the groups; results may be optimistic compared with a truly independent test set.
 - Within the AD group alone, none of the markers correlated with MMSE (Aperiodic 1/f exponent rho = 0.03, DFA exponent rho = -0.07, Spectral entropy rho = -0.04, Lempel-Ziv complexity rho = -0.06), so the markers do not track severity in this dataset.
