@@ -1,3 +1,4 @@
+NEUROCRITIX
 Exploratory analysis of EEG complexity and criticality markers in Alzheimer's disease (AD) versus healthy controls (HC).
 
 > **Status: student research prototype. Not a diagnostic or clinical tool.**
