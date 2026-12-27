@@ -42,7 +42,7 @@ references:
         given-names: "N."
       - family-names: "Tzallas"
         given-names: "A. T."
-        - type: generic
+  - type: generic
     title: "Resting-state EEG 1/f slope and DFA in Alzheimer's disease: a preregistered replication in CAUEEG"
     doi: "10.17605/OSF.IO/62DNZ"
     url: "https://osf.io/62dnz/"
