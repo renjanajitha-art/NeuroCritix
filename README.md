@@ -79,6 +79,7 @@ Reading the table: the 1/f slope (β) and the DFA exponent hold in every check, 
 - Cross-validation was done on the same 65 participants used to describe the groups; results may be optimistic compared with a truly independent test set.
 - The AUC direction (which group has the higher value) was set after looking at the data, not from a test planned in advance. This makes the AUC slightly optimistic. In the next study the marker directions must be fixed from theory in advance.
 - Within the AD group alone, none of the markers correlated with MMSE (Aperiodic 1/f exponent rho = 0.03, DFA exponent rho = -0.07, Spectral entropy rho = -0.04, Lempel-Ziv complexity rho = -0.06), so the markers do not track severity in this dataset.
+
 ## Preregistration
 
 The plan for the next step, a replication in an independent dataset (CAUEEG), is registered on OSF: https://osf.io/62dnz/ (DOI: 10.17605/OSF.IO/62DNZ). The registration fixes the four markers, the expected directions, the primary tests, the age and sex adjustment, and the exclusion rules before any CAUEEG signal is seen. The preregistration draft (`OSF_PREREGISTRATION.docx`) is attached to the registration. The results in this repository were found before the registration and are labelled exploratory.
